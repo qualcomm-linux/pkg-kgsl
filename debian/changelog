@@ -1,7 +1,10 @@
-kgsl (2.0.4-0qli1~) UNRELEASED; urgency=medium
+kgsl (2.0.4-0qli1) UNRELEASED; urgency=medium
 
   [ Maintainers.pkg-kgsl ]
-  * WIP — update changelog before next release
+  * Enable ACD for gen8_10_0.
+  * Limit recursion depth in IB parser.
+  * Fix ERR_PTR leak in gmu_core_iommu_init().
+  * Add backup firmware filename fallback for CP microcode.
 
   [ GitHub Service Bot ]
   * New upstream release
