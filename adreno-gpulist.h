@@ -2954,6 +2954,7 @@ static const struct adreno_gen7_core adreno_gpu_core_gen7_17_0 = {
 		.highest_bank_bit = 15,
 	},
 	.sqefw_name = "gen70e00_sqe.fw",
+	.sqefw_bak_name = "gen71700_sqe.fw",
 	.gmufw_name = "gen71700_gmu.bin",
 	.zap_name = "gen70e00_zap.mbn",
 	.hwcg = gen7_0_0_hwcg_regs,
@@ -4410,7 +4411,7 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_10_0 = {
 		.features = ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_BCL | ADRENO_ACD
 			| ADRENO_IFPC | ADRENO_CONTENT_PROTECTION | ADRENO_PREEMPTION,
 		.features_standard = ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_PREEMPTION |
-			ADRENO_CONTENT_PROTECTION | ADRENO_SOFTFUSE,
+			ADRENO_CONTENT_PROTECTION | ADRENO_SOFTFUSE | ADRENO_ACD,
 		.compatible = "qcom,adreno-gpu-gen8-10-0",
 		.gpudev = &adreno_gen8_hwsched_gpudev.base,
 		.perfcounters = &adreno_gen8_perfcounters,
