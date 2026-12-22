@@ -1,12 +1,12 @@
 kgsl (2.0.4-0qli1~) UNRELEASED; urgency=medium
 
-  [ Debusine Action Bot ]
-  * Unreleased changes
-
   [ GitHub Service Bot ]
   * New upstream release
 
- -- GitHub Service Bot <githubservice@qti.qualcomm.com>  Fri, 11 Dec 2026 13:09:19 +0000
+  [ Lukas Märdian ]
+  * d/control,d/tests: Add autopkgtest-pkg-dkms coverage.
+
+ -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Wed, 23 Dec 2026 08:34:32 +0100
 
 kgsl (2.0.2-0qli1) forky; urgency=medium
 
