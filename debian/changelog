@@ -1,8 +1,18 @@
-kgsl (2.0.2-0qli1~bpo13+2~) UNRELEASED; urgency=medium
+kgsl (2.0.4-0qli1~bpo13+1~) UNRELEASED; urgency=medium
 
   * Unreleased changes
 
  -- Debusine Action Bot <noreply@bot.invalid>  Thu, 26 Nov 2026 13:00:57 +0000
+
+kgsl (2.0.4-0qli1) forky; urgency=medium
+
+  [ GitHub Service Bot ]
+  * New upstream release
+
+  [ Lukas Märdian ]
+  * d/control,d/tests: Add autopkgtest-pkg-dkms coverage.
+
+ -- Debusine Action Bot <noreply@bot.invalid>  Wed, 23 Dec 2026 07:48:42 +0000
 
 kgsl (2.0.2-0qli1~bpo13+1) trixie; urgency=medium
 
