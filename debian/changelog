@@ -1,8 +1,8 @@
 kgsl (2.0.4-0qli1~bpo13+1~) UNRELEASED; urgency=medium
 
-  * Unreleased changes
+  * Rebuild for trixie.
 
- -- Debusine Action Bot <noreply@bot.invalid>  Thu, 26 Nov 2026 13:00:57 +0000
+ -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Wed, 23 Dec 2026 08:54:18 +0100
 
 kgsl (2.0.4-0qli1) forky; urgency=medium
 
