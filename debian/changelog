@@ -1,8 +1,9 @@
-kgsl (2.0.4-0qli1~bpo13+1~) UNRELEASED; urgency=medium
+kgsl (2.0.4-0qli1~bpo13+1) trixie; urgency=medium
 
+  [ Lukas Märdian ]
   * Rebuild for trixie.
 
- -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Wed, 23 Dec 2026 08:54:18 +0100
+ -- Debusine Action Bot <noreply@bot.invalid>  Wed, 23 Dec 2026 07:59:41 +0000
 
 kgsl (2.0.4-0qli1) forky; urgency=medium
 
