@@ -7,6 +7,7 @@
 #define __ADRENO_H
 
 #include <linux/firmware.h>
+#include <linux/input.h>
 #include <linux/iopoll.h>
 #include <linux/of.h>
 #include <linux/soc/qcom/llcc-qcom.h>
@@ -316,6 +317,7 @@ enum adreno_gpurev {
 	ADRENO_REV_GEN7_14_0 = ADRENO_GPUREV_VALUE(7, 14, 0),
 	ADRENO_REV_GEN7_11_0 = ADRENO_GPUREV_VALUE(7, 11, 0),
 	ADRENO_REV_GEN7_15_0 = ADRENO_GPUREV_VALUE(7, 15, 0),
+	ADRENO_REV_GEN7_16_0 = ADRENO_GPUREV_VALUE(7, 16, 0),
 	ADRENO_REV_GEN7_17_0 = ADRENO_GPUREV_VALUE(7, 17, 0),
 	ADRENO_REV_GEN8_0_0 = ADRENO_GPUREV_VALUE(8, 0, 0),
 	ADRENO_REV_GEN8_0_1 = ADRENO_GPUREV_VALUE(8, 0, 1),
@@ -623,6 +625,16 @@ struct adreno_gpu_core {
 	const struct kgsl_regmap_list *smmu_aperture;
 	/** @smmu_aperture_count: Number of registers in @smmu_aperture */
 	u32 smmu_aperture_count;
+	/**
+	 * @zap_pasid: Optional PAS id used to load and authenticate the zap shader.
+	 * If zero, the default GPU_PASID is used.
+	 */
+	u32 zap_pasid;
+	/**
+	 * @gx_rail_id: Optional cmd-db id of the Gx rail. If NULL, the
+	 * default "gfx.lvl" is used.
+	 */
+	const char *gx_rail_id;
 };
 
 /**
@@ -678,6 +690,8 @@ struct adreno_fault_proc {
  * @pwron_fixup: Command buffer to run a post-power collapse shader workaround
  * @pwron_fixup_dwords: Number of dwords in the command buffer
  * @input_work: Work struct for turning on the GPU after a touch event
+ * @input_handler: Input handler for touch wakeup
+ * @input_name: Name of the input handler
  * @busy_data: Struct holding GPU VBIF busy stats
  * @ram_cycles_lo: Number of DDR clock cycles for the monitor session (Only
  * DDR channel 0 read cycles in case of GBIF)
@@ -740,6 +754,8 @@ struct adreno_device {
 	struct kgsl_memdesc *pwron_fixup;
 	unsigned int pwron_fixup_dwords;
 	struct work_struct input_work;
+	struct input_handler input_handler;
+	char input_name[16];
 	struct adreno_busy_data busy_data;
 	unsigned int ram_cycles_lo;
 	unsigned int ram_cycles_lo_ch1_read;
@@ -942,6 +958,10 @@ struct adreno_device {
 	u32 viz_flush_draw_count;
 	/** @viz_flush_prim_count: Prim count to flush visibility stream **/
 	u32 viz_flush_prim_count;
+	/** @gpu_model: model name of this GPU */
+	char gpu_model[32];
+	/** @vk_device_id: Vulkan device ID of this GPU */
+	u32 vk_device_id;
 };
 
 /* Time to wait for suspend recovery gate to complete */
@@ -1316,6 +1336,15 @@ void adreno_active_count_put(struct adreno_device *adreno_dev);
  */
 int adreno_populate_ctxt_record_size(struct adreno_device *adreno_dev);
 
+/*
+ * Return the cmd-db id of this GPU's Gx rail. Cores that do not set one
+ * use the default "gfx.lvl".
+ */
+static inline const char *adreno_gx_rail_id(struct adreno_device *adreno_dev)
+{
+	return adreno_dev->gpucore->gx_rail_id ?: "gfx.lvl";
+}
+
 #define ADRENO_TARGET(_name, _id) \
 static inline int adreno_is_##_name(struct adreno_device *adreno_dev) \
 { \
@@ -1517,6 +1546,7 @@ ADRENO_TARGET(gen7_13_0, ADRENO_REV_GEN7_13_0)
 ADRENO_TARGET(gen7_14_0, ADRENO_REV_GEN7_14_0)
 ADRENO_TARGET(gen7_11_0, ADRENO_REV_GEN7_11_0)
 ADRENO_TARGET(gen7_15_0, ADRENO_REV_GEN7_15_0)
+ADRENO_TARGET(gen7_16_0, ADRENO_REV_GEN7_16_0)
 ADRENO_TARGET(gen7_17_0, ADRENO_REV_GEN7_17_0)
 ADRENO_TARGET(gen8_0_0, ADRENO_REV_GEN8_0_0)
 ADRENO_TARGET(gen8_0_1, ADRENO_REV_GEN8_0_1)
@@ -1556,7 +1586,7 @@ static inline int adreno_is_gen7_2_x_family(struct adreno_device *adreno_dev)
 		adreno_is_gen7_5_0(adreno_dev) || adreno_is_gen7_6_0(adreno_dev) ||
 		adreno_is_gen7_9_x(adreno_dev) || adreno_is_gen7_14_0_family(adreno_dev) ||
 		adreno_is_gen7_11_0(adreno_dev) || adreno_is_gen7_15_0(adreno_dev) ||
-		adreno_is_gen7_13_0(adreno_dev);
+		adreno_is_gen7_13_0(adreno_dev) || adreno_is_gen7_16_0(adreno_dev);
 }
 
 static inline int adreno_is_gen8_11_x(struct adreno_device *adreno_dev)
@@ -2083,6 +2113,7 @@ static inline u32 adreno_get_level(struct kgsl_context *context)
 
 /**
  * adreno_request_firmware - Helper function for requesting firmware
+ * @adreno_dev: Adreno device whose lockless workqueue runs the request
  * @fw: Pointer to firmware image
  * @name: Name of firmware file
  * @device: Device for which firmware is being loaded
@@ -2094,7 +2125,7 @@ static inline u32 adreno_get_level(struct kgsl_context *context)
  *
  * Return: 0 on success or negative on failure
  */
-int adreno_request_firmware(const struct firmware **fw,
+int adreno_request_firmware(struct adreno_device *adreno_dev, const struct firmware **fw,
 		const char *name, struct device *device, bool log_error);
 
 /**

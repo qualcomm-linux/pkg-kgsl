@@ -2933,6 +2933,101 @@ static const struct adreno_gen7_core adreno_gpu_core_gen7_15_0 = {
 	.fast_bus_hint = true,
 };
 
+static const struct kgsl_regmap_list gen7_16_0_hwcg_regs[] = {
+	{ GEN7_RBBM_CLOCK_CNTL_SP0, 0x02222222 },
+	{ GEN7_RBBM_CLOCK_CNTL2_SP0, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_HYST_SP0, 0x003cf3cf },
+	{ GEN7_RBBM_CLOCK_DELAY_SP0, 0x00000080 },
+	{ GEN7_RBBM_CLOCK_CNTL_TP0, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_CNTL2_TP0, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_CNTL3_TP0, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_CNTL4_TP0, 0x00222222 },
+	{ GEN7_RBBM_CLOCK_HYST_TP0, 0x77777777 },
+	{ GEN7_RBBM_CLOCK_HYST2_TP0, 0x77777777 },
+	{ GEN7_RBBM_CLOCK_HYST3_TP0, 0x77777777 },
+	{ GEN7_RBBM_CLOCK_HYST4_TP0, 0x00077777 },
+	{ GEN7_RBBM_CLOCK_DELAY_TP0, 0x11111111 },
+	{ GEN7_RBBM_CLOCK_DELAY2_TP0, 0x11111111 },
+	{ GEN7_RBBM_CLOCK_DELAY3_TP0, 0x11111111 },
+	{ GEN7_RBBM_CLOCK_DELAY4_TP0, 0x00011111 },
+	{ GEN7_RBBM_CLOCK_CNTL_UCHE, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_CNTL2_UCHE, 0x00222222 },
+	{ GEN7_RBBM_CLOCK_HYST_UCHE, 0x00000444 },
+	{ GEN7_RBBM_CLOCK_DELAY_UCHE, 0x00000222 },
+	{ GEN7_RBBM_CLOCK_CNTL_RB0, 0x22222222 },
+	{ GEN7_RBBM_CLOCK_CNTL2_RB0, 0x01002222 },
+	{ GEN7_RBBM_CLOCK_CNTL_CCU0, 0x00002220 },
+	{ GEN7_RBBM_CLOCK_HYST_RB_CCU0, 0x44000f00 },
+	{ GEN7_RBBM_CLOCK_CNTL_RAC, 0x25222022 },
+	{ GEN7_RBBM_CLOCK_CNTL2_RAC, 0x00555555 },
+	{ GEN7_RBBM_CLOCK_DELAY_RAC, 0x00000011 },
+	{ GEN7_RBBM_CLOCK_HYST_RAC, 0x00440044 },
+	{ GEN7_RBBM_CLOCK_CNTL_TSE_RAS_RBBM, 0x04222222 },
+	{ GEN7_RBBM_CLOCK_MODE2_GRAS, 0x00000222 },
+	{ GEN7_RBBM_CLOCK_MODE_BV_GRAS, 0x00222222 },
+	{ GEN7_RBBM_CLOCK_MODE_GPC, 0x02222223 },
+	{ GEN7_RBBM_CLOCK_MODE_VFD, 0x00222222 },
+	{ GEN7_RBBM_CLOCK_MODE_BV_GPC, 0x00222222 },
+	{ GEN7_RBBM_CLOCK_MODE_BV_VFD, 0x00002222 },
+	{ GEN7_RBBM_CLOCK_HYST_TSE_RAS_RBBM, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_HYST_GPC, 0x04104004 },
+	{ GEN7_RBBM_CLOCK_HYST_VFD, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_DELAY_TSE_RAS_RBBM, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_DELAY_GPC, 0x00000200 },
+	{ GEN7_RBBM_CLOCK_DELAY_VFD, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_MODE_HLSQ, 0x00002222 },
+	{ GEN7_RBBM_CLOCK_DELAY_HLSQ, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_HYST_HLSQ, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_MODE_BV_LRZ, 0x55555552 },
+	{ GEN7_RBBM_CLOCK_HYST2_VFD, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_MODE_CP, 0x00000222 },
+	{ GEN7_RBBM_CLOCK_CNTL, 0x8aa8aa82 },
+	{ GEN7_RBBM_ISDB_CNT, 0x00000182 },
+	{ GEN7_RBBM_RAC_THRESHOLD_CNT, 0x00000000 },
+	{ GEN7_RBBM_SP_HYST_CNT, 0x00000000 },
+	{ GEN7_RBBM_CLOCK_CNTL_GMU_GX, 0x00000222 },
+	{ GEN7_RBBM_CLOCK_DELAY_GMU_GX, 0x00000111 },
+	{ GEN7_RBBM_CLOCK_HYST_GMU_GX, 0x00000555 },
+};
+
+extern const struct gen7_snapshot_block_list gen7_16_0_snapshot_block_list;
+
+static const struct adreno_gen7_core adreno_gpu_core_gen7_16_0 = {
+	.base = {
+		DEFINE_ADRENO_REV(ADRENO_REV_GEN7_16_0,
+				  UINT_MAX, UINT_MAX, UINT_MAX, ANY_ID),
+		.compatible = "qcom,adreno-gpu-gen7-16-0",
+		.features = ADRENO_APRIV | ADRENO_IOCOHERENT,
+		.gpudev = &adreno_gen7_hwsched_gpudev.base,
+		.perfcounters = &adreno_gen7_2_0_perfcounters,
+		.uche_gmem_alignment = SZ_16M,
+		.gmem_size = SZ_1M + SZ_512K,
+		.bus_width = 32,
+		.snapshot_size = SZ_4M,
+		.num_ddr_channels = 4,
+		.highest_bank_bit = 16,
+		.chipid = 0x43030e01,
+		.zap_pasid = 62,
+		.gx_rail_id = "gfx1.lvl",
+		.smmu_aperture = gen7_13_0_smmu_aperture_regs,
+		.smmu_aperture_count = ARRAY_SIZE(gen7_13_0_smmu_aperture_regs),
+	},
+	.sqefw_name = "gen71600_sqe.fw",
+	.gmufw_name = "gen71600_gmu.bin",
+	.zap_name = "gen71600_zap.mbn",
+	.gmu_chipid = 0x7100000,
+	.hwcg = gen7_16_0_hwcg_regs,
+	.hwcg_count = ARRAY_SIZE(gen7_16_0_hwcg_regs),
+	.ao_hwcg = gen7_9_0_ao_hwcg_regs,
+	.ao_hwcg_count = ARRAY_SIZE(gen7_9_0_ao_hwcg_regs),
+	.gbif = gen7_2_0_gbif_cx_regs,
+	.gbif_count = ARRAY_SIZE(gen7_2_0_gbif_cx_regs),
+	.hang_detect_cycles = 0xcfffff,
+	.protected_regs = gen7_2_0_protected_regs,
+	.gmu_hub_clk_freq = 200000000,
+	.gen7_snapshot_block_list = &gen7_16_0_snapshot_block_list,
+};
+
 extern const struct gen7_snapshot_block_list gen7_17_0_snapshot_block_list;
 
 static const struct adreno_gen7_core adreno_gpu_core_gen7_17_0 = {
@@ -3822,12 +3917,101 @@ static const struct kgsl_regmap_list gen8_1_0_ao_hwcg_regs[] = {
 
 extern const struct gen8_snapshot_block_list gen8_1_0_snapshot_block_list;
 
+
+static const struct hfi_clx_table_v2_cmd gen8_1_0_clx_tbl = {
+	.version = (2 << 16) | 1,
+	.domain = {
+		/* GX DOMAIN: irated=60, phases=11, path=0, extd=1 */
+		{
+			.data0 = CLX_DATA(60, 11, 0, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 100,
+		},
+		/* MXG DOMAIN: irated=60, phases=3, path=1, extd=1 */
+		{
+			.data0 = CLX_DATA(60, 3, 1, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 100,
+		},
+	},
+};
+
+static const struct hfi_limits_mit_tbl gen8_1_0_limits_mit_tbl[] = {
+	{
+		.feature_id = GMU_MIT_IFF,
+		.domain = GMU_GX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 12,
+			.mit_time = 5,
+			.curr_limit = 18000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_IFF,
+		.domain = GMU_MX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 18,
+			.mit_time = 2000,
+			.curr_limit = 6000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_PCLX,
+		.domain = GMU_GX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 6,
+			.mit_time = 3,
+			.curr_limit = 66000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_PCLX,
+		.domain = GMU_MX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 0,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 6,
+			.mit_time = 3,
+			.curr_limit = 18000,
+		},
+	},
+};
+
+static const struct gen8_limits_mit_cfg gen8_1_0_limits_mit_cfg = {
+	.limits_mit_tbl = gen8_1_0_limits_mit_tbl,
+	.len = ARRAY_SIZE(gen8_1_0_limits_mit_tbl),
+};
+
 static const struct adreno_gen8_core adreno_gpu_core_gen8_1_0 = {
 	.base = {
 		DEFINE_ADRENO_REV(ADRENO_REV_GEN8_1_0,
 				  UINT_MAX, UINT_MAX, UINT_MAX, ANY_ID),
 		.features = ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_CONTENT_PROTECTION |
-			ADRENO_SOFTFUSE | ADRENO_ACD | ADRENO_PREEMPTION | ADRENO_AQE,
+			ADRENO_SOFTFUSE | ADRENO_ACD | ADRENO_PREEMPTION | ADRENO_AQE | ADRENO_CLX,
 		.gpudev = &adreno_gen8_hwsched_gpudev.base,
 		.perfcounters = &adreno_gen8_perfcounters,
 		.uche_gmem_alignment = SZ_64M,
@@ -3861,6 +4045,8 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_1_0 = {
 	.nonctxt_regs = gen8_1_0_nonctxt_regs,
 	.gmu_hub_clk_freq = 200000000,
 	.gen8_snapshot_block_list = &gen8_1_0_snapshot_block_list,
+	.clx_tbl = &gen8_1_0_clx_tbl,
+	.limits_mit_cfg = &gen8_1_0_limits_mit_cfg,
 	.fast_bus_hint = true,
 	.acv_perfmode_ddr_freq = MHZ_TO_KBPS(2736, 4),
 	.noc_timeout_us = 3410, /* 3.41 msec */
@@ -4223,6 +4409,94 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_6_0 = {
 	.bcl_data = 1,
 };
 
+static const struct hfi_clx_table_v2_cmd gen8_8_0_clx_tbl = {
+	.version = (2 << 16) | 1,
+	.domain = {
+		/* GX DOMAIN: irated=60, phases=5, path=1, extd=1 */
+		{
+			.data0 = CLX_DATA(60, 5, 1, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 100,
+		},
+		/* MXG DOMAIN: irated=60, phases=1, path=1, extd=1 */
+		{
+			.data0 = CLX_DATA(60, 1, 1, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 50,
+		},
+	},
+};
+
+static const struct hfi_limits_mit_tbl gen8_8_0_limits_mit_tbl[] = {
+	{
+		.feature_id = GMU_MIT_IFF,
+		.domain = GMU_GX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 12,
+			.mit_time = 5,
+			.curr_limit = 6000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_IFF,
+		.domain = GMU_MX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 9,
+			.mit_time = 2000,
+			.curr_limit = 6000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_PCLX,
+		.domain = GMU_GX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 1,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 7,
+			.mit_time = 3,
+			.curr_limit = 30000,
+		},
+	},
+	{
+		.feature_id = GMU_MIT_PCLX,
+		.domain = GMU_MX_DOMAIN,
+		.feature_rev = 0,
+		.mit_cfg = {
+			.enable = 0,
+			.msg_path = 0,
+			.lkgen = 0,
+			.mode = 0,
+			.sid_val = 7,
+			.mit_time = 3,
+			.curr_limit = 6000,
+		},
+	},
+};
+
+static const struct gen8_limits_mit_cfg gen8_8_0_limits_mit_cfg = {
+	.limits_mit_tbl = gen8_8_0_limits_mit_tbl,
+	.len = ARRAY_SIZE(gen8_8_0_limits_mit_tbl),
+};
+
 static const struct adreno_gen8_core adreno_gpu_core_gen8_8_0 = {
 	.base = {
 		DEFINE_ADRENO_REV(ADRENO_REV_GEN8_8_0,
@@ -4230,7 +4504,7 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_8_0 = {
 		.compatible = "qcom,adreno-gpu-gen8-8-0",
 		.features = ADRENO_APRIV | ADRENO_IOCOHERENT |
 			ADRENO_CONTENT_PROTECTION | ADRENO_IFPC | ADRENO_PREEMPTION |
-			ADRENO_HW_FENCE | ADRENO_BCL | ADRENO_GMU_AB,
+			ADRENO_HW_FENCE | ADRENO_BCL | ADRENO_GMU_AB | ADRENO_CLX,
 		.gpudev = &adreno_gen8_hwsched_gpudev.base,
 		.perfcounters = &adreno_gen8_perfcounters,
 		.uche_gmem_alignment = SZ_64M,
@@ -4242,6 +4516,8 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_8_0 = {
 	},
 	.sqefw_name = "gen80300_sqe.fw",
 	.gmufw_name = "gen80800_gmu.bin",
+	.clx_tbl = &gen8_8_0_clx_tbl,
+	.limits_mit_cfg = &gen8_8_0_limits_mit_cfg,
 	.zap_name = "gen80300_zap.mbn",
 	.ao_hwcg = gen8_ao_hwcg_regs,
 	.ao_hwcg_count = ARRAY_SIZE(gen8_ao_hwcg_regs),
@@ -4402,6 +4678,30 @@ static const struct adreno_a6xx_core adreno_gpu_core_a623 = {
 	.ctxt_record_size = 2496 * 1024,
 };
 
+static const struct hfi_clx_table_v2_cmd gen8_10_0_clx_table = {
+	.version = (2 << 16) | 1,
+	.domain = {
+		/* GFX domain */
+		{
+			.data0 = CLX_DATA(60, 11, 0, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 100,
+		},
+		/* MxG domain */
+		{
+			.data0 = CLX_DATA(60, 3, 1, 1),
+			.clxt = 0,
+			.clxh = 0,
+			.urgmode = 1,
+			.lkgen = 0,
+			.currbudget = 100,
+		},
+	},
+};
+
 extern const struct gen8_snapshot_block_list gen8_10_0_snapshot_block_list;
 
 static const struct adreno_gen8_core adreno_gpu_core_gen8_10_0 = {
@@ -4411,7 +4711,7 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_10_0 = {
 		.features = ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_BCL | ADRENO_ACD
 			| ADRENO_IFPC | ADRENO_CONTENT_PROTECTION | ADRENO_PREEMPTION,
 		.features_standard = ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_PREEMPTION |
-			ADRENO_CONTENT_PROTECTION | ADRENO_SOFTFUSE | ADRENO_ACD,
+			ADRENO_CONTENT_PROTECTION | ADRENO_SOFTFUSE | ADRENO_ACD | ADRENO_CLX,
 		.compatible = "qcom,adreno-gpu-gen8-10-0",
 		.gpudev = &adreno_gen8_hwsched_gpudev.base,
 		.perfcounters = &adreno_gen8_perfcounters,
@@ -4452,6 +4752,7 @@ static const struct adreno_gen8_core adreno_gpu_core_gen8_10_0 = {
 	.bcl_data = 1,
 	.gen8_snapshot_block_list = &gen8_10_0_snapshot_block_list,
 	.preempt_level = 1,
+	.clx_tbl = &gen8_10_0_clx_table,
 };
 
 static const struct hfi_clx_table_v2_cmd gen8_11_0_clx_table = {
@@ -5117,6 +5418,7 @@ static const struct adreno_gpu_core *adreno_gpulist[] = {
 	&adreno_gpu_core_gen7_14_0.base,
 	&adreno_gpu_core_gen7_11_0.base,
 	&adreno_gpu_core_gen7_15_0.base,
+	&adreno_gpu_core_gen7_16_0.base,
 	&adreno_gpu_core_gen7_17_0.base,
 	&adreno_gpu_core_gen8_0_0.base,
 	&adreno_gpu_core_gen8_0_1.base,
